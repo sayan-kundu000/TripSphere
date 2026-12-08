@@ -1,0 +1,29 @@
+# Dependencies & virtual environments
+node_modules/
+.venv/
+.venv-tools/
+services/pricing-analytics/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Next.js & build outputs
+.next/
+out/
+dist/
+build/
+coverage/
+test-results/
+playwright-report/
+
+# Local runtime state & secrets
+.env
+.env.local
+.env.*.local
+.data/
+*.db
+*.sqlite
+*.log
+
+# Netlify local link state (never commit)
+.netlify/

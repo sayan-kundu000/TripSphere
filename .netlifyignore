@@ -1,0 +1,14 @@
+.git/
+.venv/
+.venv-tools/
+services/
+node_modules/
+.next/
+.data/
+.netlify/
+docs/pdf_sections/
+docs/TripSphere_Website_Tour.mp4
+docs/TripSphere_Documentation_37_Pages.pdf
+test-results/
+playwright-report/
+coverage/
