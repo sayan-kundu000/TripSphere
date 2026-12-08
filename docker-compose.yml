@@ -1,0 +1,91 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tripsphere
+      POSTGRES_PASSWORD: tripsphere_dev_password
+      POSTGRES_DB: tripsphere
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tripsphere"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pricing-service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.python
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  booking-api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    environment:
+      PORT: 4000
+      DATABASE_URL: postgresql://tripsphere:tripsphere_dev_password@postgres:5432/tripsphere
+      REDIS_URL: redis://redis:6379
+      PYTHON_SERVICE_URL: http://pricing-service:8000
+    ports:
+      - "4000:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      pricing-service:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    command: ["npx", "tsx", "backend/src/worker.ts"]
+    environment:
+      DATABASE_URL: postgresql://tripsphere:tripsphere_dev_password@postgres:5432/tripsphere
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+    environment:
+      BOOKING_API_URL: http://booking-api:4000
+      PYTHON_SERVICE_URL: http://pricing-service:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - booking-api
+      - pricing-service
+
+volumes:
+  postgres_data:
+  redis_data:
