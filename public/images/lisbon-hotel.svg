@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="lisSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="65%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#fde047"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#lisSky)"/>
+  <rect x="90" y="190" width="180" height="190" fill="#fef08a"/>
+  <polygon points="80,190 180,145 280,190" fill="#c2410c"/>
+  <rect x="290" y="160" width="200" height="220" fill="#ffffff"/>
+  <polygon points="280,160 390,115 500,160" fill="#ea580c"/>
+  <rect x="510" y="210" width="190" height="170" fill="#fed7aa"/>
+  <polygon points="500,210 605,168 710,210" fill="#9a3412"/>
+  <rect x="0" y="380" width="800" height="120" fill="#0369a1"/>
+  <text x="48" y="456" fill="#ffffff" font-family="system-ui,sans-serif" font-size="26" font-weight="700">ALFAMA RESIDENCES • LISBON</text>
+</svg>

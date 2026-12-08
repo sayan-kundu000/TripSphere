@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="parisSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="60%" stop-color="#6d597a"/><stop offset="100%" stop-color="#f4a261"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#parisSky)"/>
+  <path d="M580,350 L605,120 L615,120 L640,350 Z" fill="#1e293b" opacity="0.8"/>
+  <rect x="60" y="170" width="420" height="230" rx="6" fill="#f1ece1"/>
+  <polygon points="45,170 270,110 495,170" fill="#334155"/>
+  <g fill="#475569">
+    <rect x="100" y="205" width="42" height="65" rx="20"/><rect x="175" y="205" width="42" height="65" rx="20"/><rect x="250" y="205" width="42" height="65" rx="20"/><rect x="325" y="205" width="42" height="65" rx="20"/><rect x="400" y="205" width="42" height="65" rx="20"/>
+    <rect x="100" y="300" width="42" height="65" rx="4"/><rect x="175" y="300" width="42" height="65" rx="4"/><rect x="325" y="300" width="42" height="65" rx="4"/><rect x="400" y="300" width="42" height="65" rx="4"/>
+  </g>
+  <rect x="245" y="300" width="52" height="100" rx="26" fill="#9a6b44"/>
+  <rect x="0" y="400" width="800" height="100" fill="#1e3a5f" opacity="0.85"/>
+  <text x="48" y="458" fill="#ffffff" font-family="system-ui,sans-serif" font-size="26" font-weight="700">MAISON SEINE • PARIS</text>
+</svg>

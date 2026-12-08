@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="baliSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="55%" stop-color="#10b981"/><stop offset="100%" stop-color="#fde68a"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#baliSky)"/>
+  <circle cx="640" cy="120" r="52" fill="#fef08a" opacity="0.9"/>
+  <path d="M0,330 Q200,250 420,320 T800,290 L800,500 L0,500 Z" fill="#064e3b"/>
+  <polygon points="150,240 290,150 430,240" fill="#78350f"/>
+  <rect x="175" y="240" width="230" height="120" fill="#fef3c7"/>
+  <rect x="140" y="355" width="320" height="35" rx="6" fill="#0284c7"/>
+  <text x="48" y="456" fill="#ffffff" font-family="system-ui,sans-serif" font-size="26" font-weight="700">UBUD CANOPY VILLAS • BALI</text>
+</svg>
