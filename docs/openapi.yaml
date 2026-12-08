@@ -1,0 +1,160 @@
+openapi: 3.1.0
+info:
+  title: TripSphere Travel Search, Hotel Inventory & Reservation API
+  version: 1.0.0
+  description: REST API v1 for destination search, date-based room availability, atomic holds, sandbox payments, cancellations, refunds, and property management.
+servers:
+  - url: http://localhost:3000/api/v1
+    description: Next.js BFF & Unified Local Runtime
+  - url: http://localhost:4000/api/v1
+    description: Standalone Express API Service
+paths:
+  /health:
+    get:
+      summary: Health & readiness telemetry
+      responses:
+        "200":
+          description: Healthy service envelope
+  /auth/login:
+    post:
+      summary: Authenticate user and issue JWT access + refresh tokens
+      responses:
+        "200":
+          description: Authenticated session
+        "401":
+          description: Invalid credentials
+  /auth/refresh:
+    post:
+      summary: Rotate refresh token and issue new access JWT
+      responses:
+        "200":
+          description: Session rotated
+  /auth/logout:
+    post:
+      summary: Revoke refresh token and clear session cookies
+      responses:
+        "200":
+          description: Logged out
+  /properties:
+    get:
+      summary: Search properties with filters, ranking, and availability
+      parameters:
+        - name: destination
+          in: query
+          schema: { type: string }
+        - name: checkIn
+          in: query
+          schema: { type: string, format: date }
+        - name: checkOut
+          in: query
+          schema: { type: string, format: date }
+        - name: guests
+          in: query
+          schema: { type: integer }
+        - name: sortBy
+          in: query
+          schema: { type: string, enum: [recommended, price_asc, price_desc, rating] }
+      responses:
+        "200":
+          description: Ranked property listings
+  /properties/{id}:
+    get:
+      summary: Retrieve property details, availability per date, and quoted rate plans
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Property details and room quotes
+  /holds:
+    post:
+      summary: Create an atomic time-limited room inventory hold
+      responses:
+        "201":
+          description: Hold created
+        "409":
+          description: Insufficient inventory or concurrency conflict
+  /holds/{id}:
+    get:
+      summary: Inspect active or expired inventory hold
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Hold details
+    delete:
+      summary: Release active inventory hold back to public availability
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Hold released
+  /reservations:
+    get:
+      summary: List role-scoped reservations and itineraries
+      responses:
+        "200":
+          description: Reservation list
+    post:
+      summary: Convert hold into confirmed reservation via sandbox payment
+      responses:
+        "201":
+          description: Reservation confirmed
+        "402":
+          description: Payment failed; inventory safely released
+  /reservations/{id}/cancel:
+    post:
+      summary: Cancel confirmed reservation and process policy-driven refund
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Cancelled and refunded
+  /webhooks/payments:
+    post:
+      summary: Verify HMAC-SHA256 payment webhook and deduplicate replays
+      responses:
+        "200":
+          description: Webhook processed or duplicate ignored
+        "403":
+          description: Invalid HMAC signature
+  /portal/properties:
+    post:
+      summary: Create property listing, room type, and initial 30-day inventory
+      responses:
+        "201":
+          description: Property created
+  /portal/inventory:
+    post:
+      summary: Update maintenance blocked units for a room type and stay date
+      responses:
+        "200":
+          description: Inventory updated
+  /portal/reconcile/{propertyId}:
+    post:
+      summary: Reconcile external channel inventory counts against confirmed bookings
+      parameters:
+        - name: propertyId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Inventory reconciled
+  /admin/incidents/simulate:
+    post:
+      summary: Execute Assessment 15 failure & concurrency verification proofs
+      responses:
+        "200":
+          description: Simulation result

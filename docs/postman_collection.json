@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "TripSphere API v1 Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "End-to-end Postman collection covering search, holds, sandbox payments, cancellations, portal inventory, webhooks, and incident simulations."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "holdId", "value": "" },
+    { "key": "reservationId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Login Demo Traveler",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"maya.lin@tripsphere.demo\",\"password\":\"TripSphere#2026\"}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Search Properties (Tokyo)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/properties?destination=Tokyo&guests=2" }
+    },
+    {
+      "name": "Create Atomic Hold",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"propertyId\":\"prop_tokyo_1\",\"roomTypeId\":\"rt_tokyo_deluxe\",\"ratePlanId\":\"rp_rt_tokyo_deluxe_flex\",\"checkIn\":\"2026-12-20\",\"checkOut\":\"2026-12-23\",\"roomsCount\":1,\"guestsCount\":2,\"idempotencyKey\":\"postman-hold-1\"}"
+        },
+        "url": "{{baseUrl}}/holds"
+      }
+    },
+    {
+      "name": "Confirm Reservation & Sandbox Pay",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"holdId\":\"{{holdId}}\",\"guest\":{\"firstName\":\"Maya\",\"lastName\":\"Lin\",\"email\":\"maya.lin@tripsphere.demo\",\"phone\":\"+1-555-0101\"},\"paymentOutcome\":\"success\",\"idempotencyKey\":\"postman-res-1\"}"
+        },
+        "url": "{{baseUrl}}/reservations"
+      }
+    },
+    {
+      "name": "Cancel & Refund Reservation",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"reason\":\"Postman test cancel\"}" },
+        "url": "{{baseUrl}}/reservations/{{reservationId}}/cancel"
+      }
+    }
+  ]
+}
