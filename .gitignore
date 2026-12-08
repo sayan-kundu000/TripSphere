@@ -27,3 +27,5 @@ playwright-report/
 
 # Netlify local link state (never commit)
 .netlify/
+next-env.d.ts
+*.tsbuildinfo
